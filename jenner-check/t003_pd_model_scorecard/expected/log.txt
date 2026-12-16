@@ -1,0 +1,497 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock stand-in for Gift.xls (the PROC IMPORT source is a local Excel file that is not in the repo).
+5             100 deterministic rows with the same column names the script reads. */
+6          data work.import;
+7          	length DemCluster $2 StatusCat96NK $1 DemGender $1 DemHomeOwner $1;
+8          	do i=1 to 100;
+9          		u1=mod(i*37+11,101)/101;
+10         		u2=mod(i*53+7,103)/103;
+11         		u3=mod(i*29+5,107)/107;
+12         		u4=mod(i*41+3,109)/109;
+13         		u5=mod(i*17+19,113)/113;
+14         		DemAge=18+floor(u1*65);
+15         		if mod(i,9)=0 then DemAge=.;
+16         		DemCluster=put(1+mod(i*7,53),z2.);
+17         		DemGender=substr('FMU',1+mod(i,3),1);
+18         		DemHomeOwner=substr('HU',1+mod(i,2),1);
+19         		StatusCat96NK=substr('ASLNEF',1+mod(i*5,6),1);
+20         		DemMedHomeValue=round(40000+u2*400000);
+21         		DemMedIncome=round(20000+u3*80000);
+22         		DemPctVeterans=round(u4*40);
+23         		GiftCnt36=1+floor(u5*12);
+24         		GiftCntAll=GiftCnt36+floor(u1*10);
+25         		GiftCntCard36=floor(GiftCnt36*u2);
+26         		GiftCntCardAll=GiftCntCard36+floor(u3*8);
+27         		GiftAvg36=round(5+u3*45,0.01);
+28         		GiftAvgAll=round(GiftAvg36*(0.7+u4*0.6),0.01);
+29         		GiftAvgCard36=round(GiftAvg36*(0.5+u1),0.01);
+30         		if mod(i,11)=0 then GiftAvgCard36=.;
+31         		GiftAvgLast=round(GiftAvg36*(0.5+u2),0.01);
+32         		GiftTimeFirst=12+floor(u4*120);
+33         		GiftTimeLast=1+floor(u2*30);
+34         		PromCnt12=floor(u3*12);
+35         		PromCnt36=PromCnt12+floor(u4*20);
+36         		PromCntAll=PromCnt36+floor(u5*30);
+37         		PromCntCard12=floor(PromCnt12*u1);
+38         		PromCntCard36=floor(PromCnt36*u2);
+39         		PromCntCardAll=floor(PromCntAll*u3);
+40         		StatusCatStarAll=(mod(i,4)=0);
+41         		p=0.15+0.05*GiftCnt36-0.008*GiftTimeLast;
+42         		TargetB=(u1*0.5+mod(i*61+23,127)/127*0.5 < p);
+43         		if TargetB=1 then TargetD=round(5+u3*30,0.01); else TargetD=.;
+44         		output;
+45         	end;
+46         	drop i u1-u5 p;
+47         run;
+
+NOTE: The data set WORK.IMPORT has 100 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         libname shan '.';
+NOTE: Libref SHAN was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_ef15919d8f2b491882a0ab03c781be48
+50
+51         data shan.gift;
+52         	set work.import;
+53         run;
+
+NOTE: There were 100 observations read from the data set WORK.IMPORT.
+NOTE: The data set SHAN.GIFT has 100 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+54         data shan.gift1;
+55         set shan.gift;
+56         	if DemAge=. then
+57         		do;
+58         			DemAge=0;
+59         			flagDemAge=1;
+60         		end;
+61         	else flagDemage=0;
+62
+63         	if GiftAvgCard36=. then
+64         		do;
+65         		GiftAvgCard36=0;
+66         		flagGiftAvgCard36=1;
+67         		end;
+68         	else flagGiftAvgCard36=0;
+69         run;
+
+NOTE: There were 100 observations read from the data set SHAN.GIFT.
+NOTE: The data set SHAN.GIFT1 has 100 observations and 29 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+70         data shan.gift1;
+71         	set shan.gift1;
+72         	ind_stcat96nk_E_or_S=0;
+73         	ind_stcat96nk_A_L_N=0;
+74         	if StatusCat96NK in ('E','S') then ind_stcat96nk_E_or_S=1;
+75         	else if StatusCat96NK in ('A','L','N') then ind_stcat96nk_A_L_N=1;
+76         run;
+
+NOTE: There were 100 observations read from the data set SHAN.GIFT1.
+NOTE: The data set SHAN.GIFT1 has 100 observations and 31 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+77         data shan.gift1;
+78         set shan.gift1;
+79         ind_demclus_1=0;
+80         ind_demclus_2=0;
+81         ind_demclus_3=0;
+82         ind_demclus_4=0;
+83         	If DemCluster  in  ( '32') then ind_demclus_1  = 1 ;
+84         	If DemCluster  in  ( '10') then ind_demclus_1  = 1 ;
+85         	If DemCluster  in  ( '47') then ind_demclus_1  = 1 ;
+86         	If DemCluster  in  ( '44') then ind_demclus_1  = 1 ;
+87         	If DemCluster  in  ( '52') then ind_demclus_1  = 1 ;
+88         	If DemCluster  in  ( '06') then ind_demclus_1  = 1 ;
+89         	If DemCluster  in  ( '30') then ind_demclus_1  = 1 ;
+90         	else If DemCluster  in  ( '41') then ind_demclus_2  = 1 ;
+91         	else If DemCluster  in  ( '37') then ind_demclus_2  = 1 ;
+92         	else If DemCluster  in  ( '08') then ind_demclus_2  = 1 ;
+93         	else If DemCluster  in  ( '21') then ind_demclus_2  = 1 ;
+94         	else If DemCluster  in  ( '43') then ind_demclus_2  = 1 ;
+95         	else If DemCluster  in  ( '49') then ind_demclus_2  = 1 ;
+96         	else If DemCluster  in  ( '51') then ind_demclus_2  = 1 ;
+97         	else If DemCluster  in  ( '45') then ind_demclus_2  = 1 ;
+98         	else If DemCluster  in  ( '36') then ind_demclus_2  = 1 ;
+99         	else If DemCluster  in  ( '25') then ind_demclus_3  = 1 ;
+100        	else If DemCluster  in  ( '15') then ind_demclus_3  = 1 ;
+101        	else If DemCluster  in  ( '17') then ind_demclus_3  = 1 ;
+102        	else If DemCluster  in  ( '09') then ind_demclus_3  = 1 ;
+103        	else If DemCluster  in  ( '05') then ind_demclus_3  = 1 ;
+104        	else If DemCluster  in  ( '12') then ind_demclus_3  = 1 ;
+105        	else If DemCluster  in  ( '31') then ind_demclus_3  = 1 ;
+106        	else If DemCluster  in  ( '19') then ind_demclus_3  = 1 ;
+107        	else If DemCluster  in  ( '33') then ind_demclus_3  = 1 ;
+108        	else If DemCluster  in  ( '48') then ind_demclus_3  = 1 ;
+109        	else If DemCluster  in  ( '50') then ind_demclus_3  = 1 ;
+110        	else If DemCluster  in  ( '27') then ind_demclus_3  = 1 ;
+111        	else If DemCluster  in  ( '26') then ind_demclus_3  = 1 ;
+112        	else If DemCluster  in  ( '14') then ind_demclus_3  = 1 ;
+113        	else If DemCluster  in  ( '39') then ind_demclus_3  = 1 ;
+114        	else If DemCluster  in  ( '34') then ind_demclus_3  = 1 ;
+115        	else If DemCluster  in  ( '16') then ind_demclus_3  = 1 ;
+116        	else If DemCluster  in  ( '02') then ind_demclus_3  = 1 ;
+117        	else If DemCluster  in  ( '22') then ind_demclus_4  = 1 ;
+118        	else If DemCluster  in  ( '42') then ind_demclus_4  = 1 ;
+119        	else If DemCluster  in  ( '18') then ind_demclus_4  = 1 ;
+120        	else If DemCluster  in  ( '35') then ind_demclus_4  = 1 ;
+121        	else If DemCluster  in  ( '46') then ind_demclus_4  = 1 ;
+122        	else If DemCluster  in  ( '11') then ind_demclus_4  = 1 ;
+123        	else If DemCluster  in  ( '24') then ind_demclus_4  = 1 ;
+124        	else If DemCluster  in  ( '23') then ind_demclus_4  = 1 ;
+125        	else If DemCluster  in  ( '20') then ind_demclus_4  = 1 ;
+126        	else If DemCluster  in  ( '40') then ind_demclus_4  = 1 ;
+127        	else If DemCluster  in  ( '29') then ind_demclus_4  = 1 ;
+128        	else If DemCluster  in  ( '38') then ind_demclus_4  = 1 ;
+129        	else If DemCluster  in  ( '13') then ind_demclus_4  = 1 ;
+130        	else If DemCluster  in  ( '01') then ind_demclus_4  = 1 ;
+131        	else If DemCluster  in  ( '03') then ind_demclus_4  = 1 ;
+132        	else If DemCluster  in  ( '53') then ind_demclus_4  = 1 ;
+133        	else If DemCluster  in  ( '28') then ind_demclus_4  = 1 ;
+134        	else If DemCluster  in  ( '07') then ind_demclus_4  = 1 ;
+135        run;
+
+NOTE: There were 100 observations read from the data set SHAN.GIFT1.
+NOTE: The data set SHAN.GIFT1 has 100 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+136        data test val;
+137        	set shan.gift1;
+138        	if ranuni(1)<=0.7 then output test;
+139        	else output val;
+140        run;
+
+NOTE: There were 100 observations read from the data set SHAN.GIFT1.
+NOTE: The data set WORK.TEST has 77 observations and 35 variables.
+NOTE: The data set WORK.VAL has 23 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+141
+142        /* log file*/
+143        /*NOTE: There were 9686 observations read from the data set SHAN.GIFT1.
+144        NOTE: The data set WORK.TEST has 6793 observations and 36 variables.
+145        NOTE: The data set WORK.VAL has 2893 observations and 36 variables.*/
+146
+147        /* Knowing bi-variate strength of the independent variables in explaining the dependent variable*/
+148        	proc logistic data = test ;
+149        		model targetB =
+150        	DemAge
+151        	DemMedHomeValue
+152        	DemMedIncome
+153        	DemPctVeterans
+154        	GiftAvg36
+155        	GiftAvgAll
+156        	GiftAvgCard36
+157        	GiftAvgLast
+158        	GiftCnt36
+159        	GiftCntAll
+160        	GiftCntCard36
+161        	GiftCntCardAll
+162        	GiftTimeFirst
+163        	GiftTimeLast
+164        	PromCnt12
+165        	PromCnt36
+166        	PromCntAll
+167        	PromCntCard12
+168        	PromCntCard36
+169        	PromCntCardAll
+170        	StatusCatStarAll
+171        	flagDemAge
+172        	flagGiftAvgCard36
+173        	ind_demclus_1
+174        	ind_demclus_2
+175        	ind_demclus_3
+176        	ind_demclus_4
+177        	ind_stcat96nk_A_L_N
+178        	ind_stcat96nk_E_or_S/selection = stepwise maxstep=1 details;
+179        	ods output EffectNotInModel = log_data ;
+180        	run;
+WARNING: Output 'EFFECTNOTINMODEL' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+181
+182        /* Multi collinearity treatment – step 01*/
+183        /*Note – we also dropped some insignificant variables based on bi-variate strength*/
+184
+185
+186        proc reg  data = test plots(maxpoints=none);
+187        model targetB =
+188        DemAge
+189        DemMedHomeValue
+190        GiftAvg36
+191        GiftAvgAll
+192        GiftAvgLast
+193        GiftCnt36
+194        GiftCntAll
+195        GiftCntCard36
+196        GiftCntCardAll
+197        GiftTimeFirst
+198        GiftTimeLast
+199        PromCnt12
+200        PromCnt36
+201        PromCntAll
+202        PromCntCard12
+203        PromCntCard36
+204        PromCntCardAll
+205        StatusCatStarAll
+206        flagGiftAvgCard36
+207        ind_demclus_1
+208        ind_demclus_2
+209        ind_demclus_4
+210        ind_stcat96nk_A_L_N
+211        ind_stcat96nk_E_or_S
+212        / vif collin; ODS OUTPUT CollinDiag = collin_data (drop = intercept) ParameterEstimates = para_data; run;
+213
+214        /* First cycle of VIF we removed promcntcardall*/
+215        /* Close look at complete multi collinearity removal output*/
+216
+217
+218        /*Final Model development*/
+219        /*Final Model development*/
+220        /*Final Model development*/
+221
+222        proc logistic data = test outmodel = model_1;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+223            model targetb(event  = '1') =
+224        DemAge
+225        DemMedHomeValue
+226        GiftAvg36
+227        GiftCnt36
+228        GiftCntCardAll
+229        GiftTimeLast
+230        ind_demclus_1
+231        ind_demclus_2
+232        ind_demclus_4
+233        ind_stcat96nk_E_or_S/
+234        details;
+235        ods output EffectNotInModel = log_data ;
+236        run;
+NOTE: The data set WORK.MODEL_1 has 142 observations and 19 variables.
+WARNING: Output 'EFFECTNOTINMODEL' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+237
+238
+239        /***** final model variable selection using step wise regression ******/
+240        /***** final model variable selection using step wise regression ******/
+241        /***** final model variable selection using step wise regression ******/
+242
+243        proc logistic data = test outmodel = model_1;
+244            model targetb(event  = '1') =
+245        DemAge
+246        DemMedHomeValue
+247        GiftAvg36
+248        GiftCnt36
+249        GiftCntCardAll
+250        GiftTimeLast
+251        ind_demclus_1
+252        ind_demclus_2
+253        ind_demclus_4
+254        ind_stcat96nk_E_or_S/
+255        selection = stepwise maxstep=8 details;
+256        ods output EffectNotInModel = log_data ;
+257        run;
+NOTE: The data set WORK.MODEL_1 has 42 observations and 19 variables.
+WARNING: Output 'EFFECTNOTINMODEL' was not created.  Make sure that the output object name, label, or path is spelled correctly.  Also, verify that the appropriate procedure options are used to produce the requested output object.  For example, verify that the NOPRINT option is not used.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+258
+259
+260        /*****Developing final model variable coefficients on validation data set*****/
+261        /*****Developing final model variable coefficients on validation data set*****/
+262        /*****Developing final model variable coefficients on validation data set*****/
+263        /*****Developing final model variable coefficients on validation data set*****/
+264
+265
+266        proc logistic data = val ;
+267            model targetb(event  = '1') =
+268        DemMedHomeValue
+269        GiftAvg36
+270        GiftCnt36
+271        GiftCntCardAll
+272        GiftTimeLast
+273        ind_demclus_1
+274        ind_demclus_2
+275        ind_demclus_4
+276        ;
+277        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+278
+279        /* Take a look at coefficient stability worksheet */
+280        /* Take a look at coefficient stability worksheet */
+281        /* Take a look at coefficient stability worksheet */
+282        /* Take a look at coefficient stability worksheet */
+283
+284
+285        /*//****Knowing model strength****//*/
+286        /*//****Knowing model strength****//*/
+287        /*//****Knowing model strength****//*/
+288        /*//****Knowing model strength****//*/
+289        /*Keeping model coefficients in a data set*/
+290
+291
+292        proc logistic data = test outmodel = model_1;
+293            model targetb(event  = '1') =
+294        DemMedHomeValue
+295        GiftAvg36
+296        GiftCnt36
+297        GiftCntCardAll
+298        GiftTimeLast
+299        ind_demclus_1
+300        ind_demclus_2
+301        ind_demclus_4
+302        ;
+303        run;
+NOTE: The data set WORK.MODEL_1 has 109 observations and 19 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+304
+305        /* Predictions - Generating score in the test data */
+306        /* Predictions - Generating score in the test data */
+307        /* Predictions - Generating score in the test data */ /*In this sheet 'test'  is the training data */
+308
+309        proc logistic inmodel = model_1;
+310        score data= test out = predicted;
+311        run;
+NOTE: The data set WORK.PREDICTED has 77 observations and 39 variables.
+NOTE: PROC LOGISTIC scored 1 SCORE statement(s) from INMODEL=model_1 without refitting.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+312
+313        /* Proc contents of test data just to see what extra fields were added */
+314
+315        proc contents data=predicted;
+316        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+317
+318        /* Understand how proc logistic generates score in the dataset
+319        And what is the score actually */
+320
+321        /* This section is just demonstrating the back calculation of PD through Odds */
+322        data predicted;
+323        set predicted;
+324        P_0_D = round(P_0*1000,0.1);
+325        log_odds=0.2751	+
+326        DemMedHomeValue*9.425E-7	+
+327        GiftAvg36*-0.00915	+
+328        GiftCnt36*0.0847	+
+329        GiftCntCardAll*0.0273	+
+330        GiftTimeLast*-0.0362	+
+331        ind_demclus_1*-0.3611	+
+332        ind_demclus_2*-0.2279	+
+333        ind_demclus_4*0.1434	;
+334        prob=exp(log_odds)/(1+exp(log_odds));
+335
+336        run;
+
+NOTE: There were 77 observations read from the data set WORK.PREDICTED.
+NOTE: The data set WORK.PREDICTED has 77 observations and 42 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+337
+338        /*P_0=Probability of '0' in the model
+339        P_1=Probability of 1
+340        prob =e(logs_odds/(1+exp(log_odds) this is the derived probability value using equation which should be equal to P_1 in the predicted dataset(almost equal)
+341        P_0_D=It is P_0 Multiplied by 1000 to make it easier to read for the user*/
+342
+343        proc print data=predicted (obs=50);
+344        var DemMedHomeValue
+345        GiftAvg36
+346        GiftCnt36
+347        GiftCntCardAll
+348        GiftTimeLast
+349        ind_demclus_1
+350        ind_demclus_2
+351        ind_demclus_4
+352        P_0
+353        P_1
+354        log_odds
+355        Prob
+356        P_0_D;
+357        run;
+
+NOTE: There were 50 observations read from the data set WORK.PREDICTED.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+358        /*Scoring the validation dataset – using coefficients obtained on development data*/
+359        /*Scoring the validation dataset – using coefficients obtained on development data*/
+360        proc logistic inmodel = model_1;
+361        score data= val out = predicted;
+362        run;
+NOTE: The data set WORK.PREDICTED has 23 observations and 39 variables.
+NOTE: PROC LOGISTIC scored 1 SCORE statement(s) from INMODEL=model_1 without refitting.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+363
+364        data predicted;
+365        set predicted;
+366        P_0_D = round(P_0*1000,0.1);
+367        run;
+
+NOTE: There were 23 observations read from the data set WORK.PREDICTED.
+NOTE: The data set WORK.PREDICTED has 23 observations and 40 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

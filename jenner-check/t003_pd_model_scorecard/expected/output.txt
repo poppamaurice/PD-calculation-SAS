@@ -1,0 +1,846 @@
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TEST       
+                                      Response Variable          TargetB         
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                                    Response Profile            
+                                           Probability modeled is TargetB='0'   
+
+                                        Ordered Value  TargetB   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      57
+                                                    2  1                      20
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 88.209
+
+                                        Analysis of Maximum Likelihood Estimates                 
+                                                                                                 
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1    1.0473          0.2599          16.2395      <.0001
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               51.8120        29      0.0057
+
+                                         Analysis of Effects Eligible for Entry           
+
+                              Effect                      DF  Score Chi-Square  Pr > ChiSq
+                              --------------------  --------  ----------------  ----------
+                              DemAge                       1           12.3214      0.0004
+                              DemMedHomeValue              1            1.0548      0.3044
+                              DemMedIncome                 1            1.8145      0.1780
+                              DemPctVeterans               1            2.7205      0.0991
+                              GiftAvg36                    1            1.8138      0.1781
+                              GiftAvgAll                   1            0.3281      0.5668
+                              GiftAvgCard36                1            8.4769      0.0036
+                              GiftAvgLast                  1            0.1156      0.7338
+                              GiftCnt36                    1           13.1213      0.0003
+                              GiftCntAll                   1            0.3112      0.5770
+                              GiftCntCard36                1           10.4235      0.0012
+                              GiftCntCardAll               1            2.1939      0.1386
+                              GiftTimeFirst                1            2.7824      0.0953
+                              GiftTimeLast                 1            0.9779      0.3227
+                              PromCnt12                    1            2.0750      0.1497
+                              PromCnt36                    1            0.3164      0.5738
+                              PromCntAll                   1            9.3636      0.0022
+                              PromCntCard12                1           11.2555      0.0008
+                              PromCntCard36                1            2.2167      0.1365
+                              PromCntCardAll               1            0.1851      0.6670
+                              StatusCatStarAll             1            0.2278      0.6332
+                              flagDemAge                   1            0.0969      0.7556
+                              flagGiftAvgCard36            1            0.0993      0.7527
+                              ind_demclus_1                1            1.8082      0.1787
+                              ind_demclus_2                1            0.8443      0.3582
+                              ind_demclus_3                1            0.0184      0.8921
+                              ind_demclus_4                1            4.2544      0.0391
+                              ind_stcat96nk_A_L_N          1            0.0046      0.9462
+                              ind_stcat96nk_E_or_S         1            0.4694      0.4932
+
+                                           Step 1. Effect GiftCnt36 entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                90.209                    77.907
+                                  SC                 92.553                    82.595
+                                  -2 Log L           88.209                    73.907
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     14.3016         1      0.0002
+                                   Score                13.1213         1      0.0003
+                                   Wald                 10.9502         1      0.0009
+
+                                        Analysis of Maximum Likelihood Estimates                 
+                                                                                                 
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1    3.5027          0.8649          16.4025      <.0001
+                       GiftCnt36         1   -0.3399          0.1027          10.9502      0.0009
+                                                                                                 
+                                                 Odds Ratio Estimates                            
+                                                                                                 
+                                                            95% Wald Confidence Limits           
+                                 Effect     Point Estimate                                       
+                                 ---------  --------------  ------------  ------------           
+                                 GiftCnt36           0.712         0.582         0.871           
+                                                                                                 
+                             Association of Predicted Probabilities and Observed Responses       
+                                                                                                 
+                             Percent Concordant      73.7  Somers' D     0.542                   
+                             Percent Discordant      19.5  Gamma         0.582                   
+                             Percent Tied             6.8  Tau-a         0.211                   
+                             Pairs                   1140  c             0.771                   
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               42.1501        28      0.0420
+
+                                        Analysis of Effects Eligible for Removal    
+
+                                    Effect           DF  Wald Chi-Square  Pr > ChiSq
+                                    ---------  --------  ---------------  ----------
+                                    GiftCnt36         1          10.9502      0.0009
+
+                                 NOTE: No effects for the model in Step 1 are removed.
+
+                                         Analysis of Effects Eligible for Entry           
+
+                              Effect                      DF  Score Chi-Square  Pr > ChiSq
+                              --------------------  --------  ----------------  ----------
+                              DemAge                       1           16.1325      <.0001
+                              DemMedHomeValue              1            0.7707      0.3800
+                              DemMedIncome                 1            1.8165      0.1777
+                              DemPctVeterans               1            2.6421      0.1041
+                              GiftAvg36                    1            1.8158      0.1778
+                              GiftAvgAll                   1            0.2616      0.6091
+                              GiftAvgCard36                1           10.9847      0.0009
+                              GiftAvgLast                  1            0.2642      0.6072
+                              GiftCntAll                   1           29.3849      <.0001
+                              GiftCntCard36                1            1.1121      0.2916
+                              GiftCntCardAll               1            0.0351      0.8514
+                              GiftTimeFirst                1            2.7596      0.0967
+                              GiftTimeLast                 1            0.7168      0.3972
+                              PromCnt12                    1            2.1329      0.1442
+                              PromCnt36                    1            0.3019      0.5827
+                              PromCntAll                   1            0.1934      0.6601
+                              PromCntCard12                1           12.9489      0.0003
+                              PromCntCard36                1            1.6555      0.1982
+                              PromCntCardAll               1            0.6975      0.4036
+                              StatusCatStarAll             1            0.1472      0.7013
+                              flagDemAge                   1            0.4661      0.4948
+                              flagGiftAvgCard36            1            0.0047      0.9455
+                              ind_demclus_1                1            0.0031      0.9556
+                              ind_demclus_2                1            0.5285      0.4673
+                              ind_demclus_3                1            0.5162      0.4725
+                              ind_demclus_4                1            3.0783      0.0793
+                              ind_stcat96nk_A_L_N          1            0.0265      0.8708
+                              ind_stcat96nk_E_or_S         1            0.8568      0.3546
+
+                                             Summary of Stepwise Selection                                  
+
+                           Effect
+               Step  Entered    Removed         DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+           --------  ---------  --------  --------  ---------  ----------------  ---------------  ----------
+                  1  GiftCnt36                   1          1           13.1213                       0.0003
+
+                                                   Variables Selected
+
+                                                   Variable 
+                                                   ---------
+                                                   GiftCnt36
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: TargetB                                               
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                  24   9.70611   0.40442      4.12    <.0001
+                           Error                  52   5.09908   0.09806                    
+                           Corrected Total        76  14.80519                              
+
+                               Root MSE             0.31314    R-Square            0.6556
+                               Dependent Mean       0.25974    Adj R-Sq            0.4966
+                               Coeff Var          120.56051
+
+                                                  Parameter Estimates                                  
+
+                                                  Parameter    Standard                        Variance
+                Variable                    DF     Estimate       Error   t Value  Pr > |t|   Inflation
+                --------------------  --------  -----------  ----------  --------  --------  ----------
+                Intercept                    1     -0.07508     0.80071     -0.09    0.9257           0
+                DemAge                       1   0.00028956     0.00260      0.11    0.9116     3.08891
+                DemMedHomeValue              1  -0.00000223  0.00001062     -0.21    0.8348  1105.02262
+                GiftAvg36                    1      0.03152     0.05788      0.54    0.5884   447.45000
+                GiftAvgAll                   1      0.00692     0.02542      0.27    0.7867   110.89633
+                GiftAvgLast                  1   0.00066132     0.01403      0.05    0.9626    38.64767
+                GiftCnt36                    1      0.20769     0.14719      1.41    0.1642   186.98501
+                GiftCntAll                   1     -0.10981     0.02959     -3.71    0.0005    13.08247
+                GiftCntCard36                1     -0.03546     0.14980     -0.24    0.8138   121.61205
+                GiftCntCardAll               1      0.08648     0.14441      0.60    0.5519   212.01089
+                GiftTimeFirst                1      0.03491     0.02348      1.49    0.1432   491.60805
+                GiftTimeLast                 1      0.00697     0.14083      0.05    0.9607  1091.66142
+                PromCnt12                    1     -0.00705     0.22943     -0.03    0.9756   492.39515
+                PromCnt36                    1     -0.19304     0.15012     -1.29    0.2042   872.11930
+                PromCntAll                   1     -0.02756     0.05474     -0.50    0.6168   278.24665
+                PromCntCard12                1      0.03907     0.04482      0.87    0.3874    10.22793
+                PromCntCard36                1      0.03033     0.02456      1.23    0.2225    16.18169
+                PromCntCardAll               1     -0.00411     0.01703     -0.24    0.8104    32.27064
+                StatusCatStarAll             1      0.02561     0.11047      0.23    0.8176     1.84257
+                flagGiftAvgCard36            1     -0.22932     0.18950     -1.21    0.2317     1.71211
+                ind_demclus_1                1     -0.04267     0.14408     -0.30    0.7683     1.68263
+                ind_demclus_2                1     -0.00516     0.12198     -0.04    0.9664     1.73817
+                ind_demclus_4                1     -0.16620     0.09726     -1.71    0.0935     1.66138
+                ind_stcat96nk_A_L_N          1      0.19073     0.12791      1.49    0.1420     3.21136
+                ind_stcat96nk_E_or_S         1      0.16568     0.12423      1.33    0.1881     2.71035
+
+                                                                                                                                                                                                 Collinearity Diagnostics                                                                                                                                                                                                  
+
+                                                                                                                                                                                                                     Proportion of Variation
+  Number  Eigenvalue  Condition Index   Intercept      DemAge  DemMedHomeValue    GiftAvg36   GiftAvgAll  GiftAvgLast   GiftCnt36   GiftCntAll  GiftCntCard36  GiftCntCardAll  GiftTimeFirst  GiftTimeLast   PromCnt12    PromCnt36   PromCntAll  PromCntCard12  PromCntCard36  PromCntCardAll  StatusCatStarAll  flagGiftAvgCard36  ind_demclus_1  ind_demclus_2  ind_demclus_4  ind_stcat96nk_A_L_N  ind_stcat96nk_E_or_S
+--------  ----------  ---------------  ----------  ----------  ---------------  -----------  -----------  -----------  ----------  -----------  -------------  --------------  -------------  ------------  ----------  -----------  -----------  -------------  -------------  --------------  ----------------  -----------------  -------------  -------------  -------------  -------------------  --------------------
+       1    16.83318          1.00000  0.00000638  0.00020195      4.716289E-7   0.00000132   0.00000639   0.00002017  0.00000323   0.00003322     0.00000905      0.00000377     0.00000111   5.822986E-7  0.00000173  6.679399E-7   0.00000146     0.00011590     0.00006964      0.00003485        0.00030357         0.00013213     0.00030770     0.00028521     0.00043055           0.00022460            0.00029854
+       2     1.35760          3.52125  0.00001500     0.00120       0.00000141   0.00000537   0.00005458   0.00005859  0.00002636   0.00023045     0.00003494      0.00000273     0.00000120    0.00000182  0.00001671   0.00000343  1.505434E-7     0.00053455     0.00028580      0.00046986           0.07661            0.08639        0.01958        0.00323        0.01042              0.00877            0.00057190
+       3     1.18096          3.77542  0.00000718  0.00002888       0.00000293   0.00000457   0.00001773   0.00000715  0.00000180  5.746494E-8     0.00029092      0.00000617    2.258394E-7    0.00000519  0.00000740  7.066749E-7  8.009406E-9     0.00038929     0.00097881      0.00002650           0.02119            0.08535     0.00022191        0.01243        0.00467              0.03210               0.04195
+       4     1.16959          3.79373  0.00000205  0.00071632      1.723425E-7   0.00000289   0.00000833   0.00001848  0.00002292   0.00001113     0.00017581      0.00000497    1.702201E-7   3.120151E-7  0.00000490  4.678066E-7   0.00000148        0.00104     0.00000521     3.851355E-7        0.00001527            0.05130        0.14509        0.02106        0.10709           0.00090172               0.00753
+       5     1.02984          4.04294  0.00002600  0.00015528      8.518397E-7   0.00000129   0.00000554   0.00003064  0.00000645   0.00002181     0.00000290      0.00000648     0.00000358   7.913256E-7  0.00000513  1.007087E-7   0.00000113        0.00129     0.00003510      0.00010871           0.00132         0.00051601        0.12643        0.25161     0.00068344              0.01039               0.00364
+       6     0.76267          4.69802  0.00005468     0.00141       0.00000111  5.095879E-7   0.00000282   0.00020121  0.00000495   0.00001622     0.00004758      0.00001396     0.00000488    0.00000280  0.00000498  1.699085E-7  9.353109E-7        0.00326        0.00144      0.00023049           0.05048            0.17040     0.00009462        0.00437        0.00617              0.00663               0.12389
+       7     0.72941          4.80392  0.00001192     0.00236       0.00000426   0.00001020   0.00002118   0.00005816  0.00002469   0.00000672     0.00025828     1.388086E-8     0.00002036    0.00000631  0.00002549   0.00000159   0.00000715        0.01215     0.00046682      0.00020195           0.09942            0.04313     0.00064561        0.06778        0.08923              0.00416               0.00427
+       8     0.50513          5.77275  0.00000657     0.00656       0.00002342   0.00000157  7.130655E-7   0.00043772  0.00009325      0.00105     0.00046357      0.00006701     0.00004186    0.00003932  0.00000375   0.00001048   0.00003837        0.00102        0.00139      0.00011159           0.15016            0.07171        0.11280        0.01495        0.00711           0.00005925            0.00049669
+       9     0.37666          6.68507  0.00002235     0.00490      8.742893E-7  4.907052E-9   0.00011988  2.829475E-8  0.00015797      0.00196     0.00090395      0.00008880     0.00022868   9.428125E-7  0.00000179   0.00006817   0.00000255        0.00975        0.00594      0.00008511           0.05160            0.07772        0.01112        0.01176        0.07203           0.00096839            0.00084689
+      10     0.35327          6.90290  0.00004867     0.02046       0.00003140   0.00000231   0.00002827   0.00006604  0.00043534   0.00009965     0.00064795      0.00009293     0.00000195    0.00004751  0.00000834   0.00000349   0.00008336        0.01019        0.00136         0.00351           0.06420            0.03708        0.12521        0.03307        0.01834              0.00809               0.00295
+      11     0.29316          7.57762  0.00020933     0.05900       0.00000581  1.416694E-8   0.00000945   0.00000423  0.00004202      0.00134     0.00001650      0.00000786     0.00000240    0.00000645  0.00000306  2.571988E-8   0.00000396     0.00024155        0.00137      0.00094353           0.03360         0.00038485        0.23775        0.24771        0.42102           0.00008576            0.00018075
+      12     0.18169          9.62532  0.00036179     0.05637       0.00000373   0.00008470   0.00003816   0.00014019   8.4842E-7   0.00067772     0.00012028      0.00002905     0.00007650    0.00000254  0.00016873   0.00000887   0.00000630        0.00288        0.01447      0.00005510           0.14247            0.09460        0.01891        0.01920        0.04925              0.18891               0.25162
+      13     0.09415         13.37125     0.00196     0.01589       0.00002673   0.00031796   0.00024567   0.00080989  0.00000598      0.00218     0.00048539      0.00004869     0.00002296    0.00002010  0.00036043  1.684734E-8   0.00000273        0.08733        0.03567      0.00058598           0.00321            0.04312        0.13821        0.07429        0.05894              0.30271               0.29584
+      14     0.04953         18.43490     0.00278     0.47104       0.00008586  8.232183E-7   0.00052164   0.00001187     0.00122      0.01135        0.00314      0.00056674     0.00007433    0.00008749  0.00003259  7.131676E-7   0.00015602        0.17319        0.00347         0.01595           0.01647            0.04876        0.00963        0.05676        0.01109              0.27527               0.05809
+      15     0.03806         21.02937  0.00003814     0.00115       0.00003346   0.00001951   0.00012228      0.01158     0.00329      0.00128        0.02311         0.00244     0.00086313    0.00005677  0.00006238   0.00038036   0.00005869        0.08301        0.06403         0.04767        0.00000181            0.02378        0.00293        0.00263        0.00210           0.00002100               0.00979
+      16     0.02239         27.41922     0.00188     0.00230       0.00062854   0.00063793   0.00074834      0.01784     0.00132   0.00003502    2.960035E-7      0.00073065     0.00035211       0.00112  0.00074467   0.00002705   0.00005312        0.01829        0.23417         0.18169           0.00423            0.00464     0.00045904        0.01046     0.00000925              0.00900            0.00050801
+      17     0.00890         43.48166     0.00594     0.21655       0.00002208   0.00025036      0.00294      0.02649     0.01744      0.64991     0.00035078      0.00082042     0.00008343    0.00013183  0.00009425   0.00007317      0.00438        0.31698        0.10057         0.01468           0.00231            0.01716        0.00811        0.00921        0.00774              0.01446               0.00937
+      18     0.00538         55.95466     0.02622     0.02957       0.00008794   0.00076413      0.01070      0.68627     0.00581      0.15130     0.00006893     4.662472E-7        0.00267    0.00006964     0.00224   0.00062542   0.00002690        0.10318        0.44671         0.00782           0.00217            0.02171        0.02912        0.02433        0.00127              0.02006               0.02583
+      19     0.00481         59.13646     0.15636     0.00124       0.00034659   0.00013869      0.00837      0.07318  0.00060597      0.09039        0.03810         0.00156     0.00060012       0.00267     0.02443      0.00185      0.00389        0.15106     0.00067181         0.13952           0.02151            0.03995     0.00020673        0.03334        0.01624              0.00151               0.02347
+      20     0.00186         95.09193     0.07136     0.02767       0.00003161   0.00031799      0.77654      0.00863     0.01247      0.03447        0.00412         0.01432     0.00049892    0.00020626     0.01034      0.00281  3.782466E-7        0.01182        0.05570         0.54444           0.02869         0.00060851     0.00012795        0.01752        0.04756              0.00721            0.00019342
+      21  0.00088119        138.21312     0.00662  0.00008577       0.00001705   0.00016034      0.00208      0.01996     0.00876      0.02736        0.80331         0.81697        0.00604    0.00044143     0.08961      0.00441   0.00044732        0.00853        0.00972         0.01017           0.09286            0.03058        0.00488     0.00051027        0.01510              0.00288               0.00226
+      22  0.00036863        213.69237     0.02624     0.01557       0.00000285      0.31303      0.02087      0.04395     0.44073      0.01638        0.03135         0.03026        0.02012    0.00018668     0.20518      0.01095      0.45662        0.00321        0.00886         0.00200           0.02685            0.00470     0.00032628     0.00014161        0.02561              0.05014               0.04047
+      23  0.00027641        246.77919     0.49588     0.02624          0.00390      0.61592      0.16580      0.10114     0.36395      0.00221        0.06764         0.11636        0.12895    0.00079276     0.04023      0.00489      0.38302     0.00021704        0.00425         0.01146           0.09915            0.02363        0.00371        0.00756        0.01939              0.04656               0.04225
+      24  0.00013562        352.30754  0.00017767     0.00386          0.13339      0.01216      0.00935      0.00749     0.06535      0.00205        0.01804         0.00463        0.65265       0.11528     0.39337      0.70594      0.05102     0.00023963        0.00117         0.01370           0.00553            0.00873        0.00307        0.01612        0.00323              0.00682               0.04192
+      25  0.00007915        461.18061     0.20375     0.03548          0.86135      0.05617      0.00138      0.00159     0.07824      0.00564        0.00732         0.01096        0.18670       0.87883     0.23307      0.26794      0.10018     0.00010740        0.00721         0.00453           0.00565            0.01391        0.00107        0.05967        0.00528              0.00207               0.01176
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     3
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TEST       
+                                      Response Variable          TargetB         
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                                    Response Profile            
+                                           Probability modeled is TargetB='1'   
+
+                                        Ordered Value  TargetB   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      57
+                                                    2  1                      20
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                90.209                    69.828
+                                  SC                 92.553                    95.610
+                                  -2 Log L           88.209                    47.828
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     40.3805        10      <.0001
+                                   Score                31.9340        10      0.0004
+                                   Wald                 16.0054        10      0.0995
+
+                                       Analysis of Maximum Likelihood Estimates                       
+
+                 Parameter                   DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                 --------------------  --------  --------  --------------  ---------------  ----------
+                 Intercept                    1    0.9106          4.7660           0.0365      0.8485
+                 DemAge                       1   -0.0721          0.0215          11.2424      0.0008
+                 DemMedHomeValue              1  -1.73E-5         1.12E-4           0.0238      0.8774
+                 GiftAvg36                    1   -0.0853          0.0802           1.1307      0.2876
+                 GiftCnt36                    1    0.3936          0.2322           2.8728      0.0901
+                 GiftCntCardAll               1    0.1863          0.3581           0.2708      0.6028
+                 GiftTimeLast                 1    0.2038          1.4932           0.0186      0.8914
+                 ind_demclus_1                1   -0.1717          1.1806           0.0212      0.8843
+                 ind_demclus_2                1   -0.7518          1.0636           0.4996      0.4797
+                 ind_demclus_4                1   -1.8500          1.0515           3.0954      0.0785
+                 ind_stcat96nk_E_or_S         1    1.6060          0.9461           2.8816      0.0896
+
+                                                  Odds Ratio Estimates                      
+
+                                                                  95% Wald Confidence Limits
+                            Effect                Point Estimate                            
+                            --------------------  --------------  ------------  ------------
+                            DemAge                         0.930         0.892         0.970
+                            DemMedHomeValue                1.000         1.000         1.000
+                            GiftAvg36                      0.918         0.785         1.075
+                            GiftCnt36                      1.482         0.940         2.336
+                            GiftCntCardAll                 1.205         0.597         2.431
+                            GiftTimeLast                   1.226         0.066        22.885
+                            ind_demclus_1                  0.842         0.083         8.518
+                            ind_demclus_2                  0.472         0.059         3.792
+                            ind_demclus_4                  0.157         0.020         1.235
+                            ind_stcat96nk_E_or_S           4.983         0.780        31.824
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      91.2  Somers' D     0.825
+                             Percent Discordant       8.8  Gamma         0.825
+                             Percent Tied             0.0  Tau-a         0.321
+                             Pairs                   1140  c             0.912
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     4
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TEST       
+                                      Response Variable          TargetB         
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                                    Response Profile            
+                                           Probability modeled is TargetB='1'   
+
+                                        Ordered Value  TargetB   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      57
+                                                    2  1                      20
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 88.209
+
+                                        Analysis of Maximum Likelihood Estimates                 
+                                                                                                 
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1   -1.0473          0.2599          16.2395      <.0001
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               31.9340        10      0.0004
+
+                                         Analysis of Effects Eligible for Entry           
+
+                              Effect                      DF  Score Chi-Square  Pr > ChiSq
+                              --------------------  --------  ----------------  ----------
+                              DemAge                       1           12.3214      0.0004
+                              DemMedHomeValue              1            1.0548      0.3044
+                              GiftAvg36                    1            1.8138      0.1781
+                              GiftCnt36                    1           13.1213      0.0003
+                              GiftCntCardAll               1            2.1939      0.1386
+                              GiftTimeLast                 1            0.9779      0.3227
+                              ind_demclus_1                1            1.8082      0.1787
+                              ind_demclus_2                1            0.8443      0.3582
+                              ind_demclus_4                1            4.2544      0.0391
+                              ind_stcat96nk_E_or_S         1            0.4694      0.4932
+
+                                           Step 1. Effect GiftCnt36 entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                90.209                    77.907
+                                  SC                 92.553                    82.595
+                                  -2 Log L           88.209                    73.907
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     14.3016         1      0.0002
+                                   Score                13.1213         1      0.0003
+                                   Wald                 10.9502         1      0.0009
+
+                                        Analysis of Maximum Likelihood Estimates                 
+                                                                                                 
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1   -3.5027          0.8649          16.4025      <.0001
+                       GiftCnt36         1    0.3399          0.1027          10.9502      0.0009
+                                                                                                 
+                                                 Odds Ratio Estimates                            
+                                                                                                 
+                                                            95% Wald Confidence Limits           
+                                 Effect     Point Estimate                                       
+                                 ---------  --------------  ------------  ------------           
+                                 GiftCnt36           1.405         1.149         1.718           
+                                                                                                 
+                             Association of Predicted Probabilities and Observed Responses       
+                                                                                                 
+                             Percent Concordant      73.7  Somers' D     0.542                   
+                             Percent Discordant      19.5  Gamma         0.582                   
+                             Percent Tied             6.8  Tau-a         0.211                   
+                             Pairs                   1140  c             0.771                   
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               20.7567         9      0.0138
+
+                                        Analysis of Effects Eligible for Removal    
+
+                                    Effect           DF  Wald Chi-Square  Pr > ChiSq
+                                    ---------  --------  ---------------  ----------
+                                    GiftCnt36         1          10.9502      0.0009
+
+                                 NOTE: No effects for the model in Step 1 are removed.
+
+                                         Analysis of Effects Eligible for Entry           
+
+                              Effect                      DF  Score Chi-Square  Pr > ChiSq
+                              --------------------  --------  ----------------  ----------
+                              DemAge                       1           16.1325      <.0001
+                              DemMedHomeValue              1            0.7707      0.3800
+                              GiftAvg36                    1            1.8158      0.1778
+                              GiftCntCardAll               1            0.0351      0.8514
+                              GiftTimeLast                 1            0.7168      0.3972
+                              ind_demclus_1                1            0.0031      0.9556
+                              ind_demclus_2                1            0.5285      0.4673
+                              ind_demclus_4                1            3.0783      0.0793
+                              ind_stcat96nk_E_or_S         1            0.8568      0.3546
+
+                                             Step 2. Effect DemAge entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                90.209                    62.536
+                                  SC                 92.553                    69.567
+                                  -2 Log L           88.209                    56.536
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     31.6732         2      <.0001
+                                   Score                26.5493         2      <.0001
+                                   Wald                 16.9567         2      0.0002
+
+                                        Analysis of Maximum Likelihood Estimates                 
+                                                                                                 
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1   -2.1586          0.9570           5.0882      0.0241
+                       DemAge            1   -0.0576          0.0164          12.2932      0.0005
+                       GiftCnt36         1    0.4597          0.1297          12.5626      0.0004
+                                                                                                 
+                                                 Odds Ratio Estimates                            
+                                                                                                 
+                                                            95% Wald Confidence Limits           
+                                 Effect     Point Estimate                                       
+                                 ---------  --------------  ------------  ------------           
+                                 DemAge              0.944         0.914         0.975           
+                                 GiftCnt36           1.584         1.228         2.042           
+                                                                                                 
+                             Association of Predicted Probabilities and Observed Responses       
+                                                                                                 
+                             Percent Concordant      89.6  Somers' D     0.793                   
+                             Percent Discordant      10.4  Gamma         0.793                   
+                             Percent Tied             0.0  Tau-a         0.309                   
+                             Pairs                   1140  c             0.896                   
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                                7.4637         8      0.4875
+
+                                        Analysis of Effects Eligible for Removal    
+
+                                    Effect           DF  Wald Chi-Square  Pr > ChiSq
+                                    ---------  --------  ---------------  ----------
+                                    DemAge            1          12.2932      0.0005
+                                    GiftCnt36         1          12.5626      0.0004
+
+                                 NOTE: No effects for the model in Step 2 are removed.
+
+                                         Analysis of Effects Eligible for Entry           
+
+                              Effect                      DF  Score Chi-Square  Pr > ChiSq
+                              --------------------  --------  ----------------  ----------
+                              DemMedHomeValue              1            0.1896      0.6632
+                              GiftAvg36                    1            1.1454      0.2845
+                              GiftCntCardAll               1            0.0646      0.7993
+                              GiftTimeLast                 1            0.1909      0.6621
+                              ind_demclus_1                1            0.3129      0.5759
+                              ind_demclus_2                1            0.0276      0.8680
+                              ind_demclus_4                1            2.1515      0.1424
+                              ind_stcat96nk_E_or_S         1            2.8486      0.0915
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                             Summary of Stepwise Selection                                  
+
+                           Effect
+               Step  Entered    Removed         DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+           --------  ---------  --------  --------  ---------  ----------------  ---------------  ----------
+                  1  GiftCnt36                   1          1           13.1213                       0.0003
+                  2  DemAge                      1          2           16.1325                       <.0001
+
+                                                   Variables Selected
+
+                                                   Variable 
+                                                   ---------
+                                                   GiftCnt36
+                                                   DemAge   
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     5
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.VAL        
+                                      Response Variable          TargetB         
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        23
+                                         Number of Observations Used        23
+
+                                                    Response Profile            
+                                           Probability modeled is TargetB='1'   
+
+                                        Ordered Value  TargetB   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      17
+                                                    2  1                       6
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                28.402                    31.941
+                                  SC                 29.538                    42.161
+                                  -2 Log L           26.402                    13.941
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     12.4609         8      0.1318
+                                   Score                 9.5123         8      0.3009
+                                   Wald                  4.0502         8      0.8526
+
+                                        Analysis of Maximum Likelihood Estimates                    
+
+                    Parameter              DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                    ---------------  --------  --------  --------------  ---------------  ----------
+                    Intercept               1    3.2014         18.8555           0.0288      0.8652
+                    DemMedHomeValue         1   8.64E-5        3.309E-4           0.0682      0.7940
+                    GiftAvg36               1   -0.3874          0.3259           1.4133      0.2345
+                    GiftCnt36               1   -0.5451          0.6668           0.6681      0.4137
+                    GiftCntCardAll          1    2.1585          1.5301           1.9900      0.1583
+                    GiftTimeLast            1   -1.7252          4.2317           0.1662      0.6835
+                    ind_demclus_1           1    1.8693          2.6323           0.5043      0.4776
+                    ind_demclus_2           1   -2.1036          2.8738           0.5358      0.4642
+                    ind_demclus_4           1    0.7383          2.6042           0.0804      0.7768
+
+                                                 Odds Ratio Estimates                    
+
+                                                               95% Wald Confidence Limits
+                              Effect           Point Estimate                            
+                              ---------------  --------------  ------------  ------------
+                              DemMedHomeValue           1.000         0.999         1.001
+                              GiftAvg36                 0.679         0.358         1.286
+                              GiftCnt36                 0.580         0.157         2.142
+                              GiftCntCardAll            8.658         0.432       173.706
+                              GiftTimeLast              0.178        <0.001       712.544
+                              ind_demclus_1             6.484         0.037      >999.999
+                              ind_demclus_2             0.122        <0.001        34.089
+                              ind_demclus_4             2.092         0.013       344.605
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      93.1  Somers' D     0.863
+                             Percent Discordant       6.9  Gamma         0.863
+                             Percent Tied             0.0  Tau-a         0.348
+                             Pairs                    102  c             0.931
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     6
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TEST       
+                                      Response Variable          TargetB         
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        77
+                                         Number of Observations Used        77
+
+                                                    Response Profile            
+                                           Probability modeled is TargetB='1'   
+
+                                        Ordered Value  TargetB   Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      57
+                                                    2  1                      20
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                90.209                    84.692
+                                  SC                 92.553                   105.787
+                                  -2 Log L           88.209                    66.692
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     21.5164         8      0.0059
+                                   Score                19.3758         8      0.0130
+                                   Wald                 13.7118         8      0.0896
+
+                                        Analysis of Maximum Likelihood Estimates                    
+
+                    Parameter              DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                    ---------------  --------  --------  --------------  ---------------  ----------
+                    Intercept               1   -3.0846          3.9021           0.6249      0.4292
+                    DemMedHomeValue         1   4.63E-5        8.668E-5           0.2854      0.5932
+                    GiftAvg36               1   -0.0771          0.0682           1.2765      0.2585
+                    GiftCnt36               1    0.2468          0.2070           1.4216      0.2331
+                    GiftCntCardAll          1    0.2305          0.3440           0.4489      0.5029
+                    GiftTimeLast            1   -0.6357          1.1487           0.3063      0.5800
+                    ind_demclus_1           1   -0.6051          0.9680           0.3907      0.5319
+                    ind_demclus_2           1   -0.2754          0.8502           0.1049      0.7460
+                    ind_demclus_4           1   -1.2996          0.8333           2.4323      0.1189
+
+                                                 Odds Ratio Estimates                    
+
+                                                               95% Wald Confidence Limits
+                              Effect           Point Estimate                            
+                              ---------------  --------------  ------------  ------------
+                              DemMedHomeValue           1.000         1.000         1.000
+                              GiftAvg36                 0.926         0.810         1.058
+                              GiftCnt36                 1.280         0.853         1.920
+                              GiftCntCardAll            1.259         0.642         2.471
+                              GiftTimeLast              0.530         0.056         5.032
+                              ind_demclus_1             0.546         0.082         3.641
+                              ind_demclus_2             0.759         0.143         4.019
+                              ind_demclus_4             0.273         0.053         1.396
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      82.9  Somers' D     0.658
+                             Percent Discordant      17.1  Gamma         0.658
+                             Percent Tied             0.0  Tau-a         0.256
+                             Pairs                   1140  c             0.829
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     7
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.PREDICTED         Observations          77
+                         Member Type          DATA                   Variables             39
+                         Engine               PARQUET                Indexes               0
+                         Created              12/16/2026 12:26:40    Observation Length    288
+                         Last Modified        12/16/2026 12:26:40    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  24576
+Max Obs per Page    85
+Filename            /tmp/work/r_ef15919d8f2b491882a0ab03c781be48/work/daa496d7-fb42-4d8a-a0c6-1d977506c71d/predicted.par
+                    quet
+Release Created     1.5.143
+Host Created        LINUX
+Inode Number        3704759
+Access Permission   rw-r--r--
+File Size (bytes)   30726
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                      #    Variable                Type    Len    Label
+
+                      5    DemAge                  Num       8
+                      1    DemCluster              Char      2
+                      3    DemGender               Char      1
+                      4    DemHomeOwner            Char      1
+                      6    DemMedHomeValue         Num       8
+                      7    DemMedIncome            Num       8
+                      8    DemPctVeterans          Num       8
+                     28    flagDemAge              Num       8
+                     29    flagGiftAvgCard36       Num       8
+                     36    F_TargetB               Char      8    From: TargetB
+                     13    GiftAvg36               Num       8
+                     14    GiftAvgAll              Num       8
+                     15    GiftAvgCard36           Num       8
+                     16    GiftAvgLast             Num       8
+                      9    GiftCnt36               Num       8
+                     10    GiftCntAll              Num       8
+                     11    GiftCntCard36           Num       8
+                     12    GiftCntCardAll          Num       8
+                     17    GiftTimeFirst           Num       8
+                     18    GiftTimeLast            Num       8
+                     32    ind_demclus_1           Num       8
+                     33    ind_demclus_2           Num       8
+                     34    ind_demclus_3           Num       8
+                     35    ind_demclus_4           Num       8
+                     31    ind_stcat96nk_A_L_N     Num       8
+                     30    ind_stcat96nk_E_or_S    Num       8
+                     37    I_TargetB               Char      8    Into: TargetB
+                     19    PromCnt12               Num       8
+                     20    PromCnt36               Num       8
+                     21    PromCntAll              Num       8
+                     22    PromCntCard12           Num       8
+                     23    PromCntCard36           Num       8
+                     24    PromCntCardAll          Num       8
+                     38    P_0                     Num       8    Predicted Probability: TargetB=0
+                     39    P_1                     Num       8    Predicted Probability: TargetB=1
+                      2    StatusCat96NK           Char      1
+                     25    StatusCatStarAll        Num       8
+                     26    TargetB                 Num       8
+                     27    TargetD                 Num       8
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     8
+
+          Dem
+          Med
+         Home   Gift  Gift    Gift      Gift      ind_      ind_      ind_
+    Obs  Value Avg36 Cnt36 CntCardAll TimeLast demclus_1 demclus_2 demclus_4     P_0     P_1 log_odds    prob P_0_D
+
+      1 273010 19.30    4       4        18        0         1         0     0.85080 0.14920 -0.07568 0.48109 850.8
+      2 284660 43.69    8      10        19        0         0         1     0.91466 0.08534  0.54983 0.63410 914.7
+      3  90485 10.89   10       2         4        0         0         1     0.65663 0.34337  1.16094 0.76150 656.6
+      4 307961 47.48    3       9        21        0         0         0     0.95353 0.04647 -0.12949 0.46767 953.5
+      5 113786 14.67    5       1         6        0         0         0     0.78533 0.21467  0.48171 0.61815 785.3
+      6 319612 26.87    7       7        21        0         0         1     0.84109 0.15891  0.49767 0.62191 841.1
+      7 125437 39.07    9       7         7        0         0         1     0.90063 0.09937  0.87923 0.70666 900.6
+      8 137087 18.46   12       4         8        1         0         0     0.49200 0.50800  0.71030 0.67047 492.0
+      9 148738 42.85    4       7         9        0         0         1     0.98058 0.01942  0.37071 0.59163 980.6
+     10 160388 22.24    7       5        10        0         0         1     0.89566 0.10434  0.73357 0.67559 895.7
+     11 366214 34.44    9      12        25        0         0         0     0.42301 0.57699  0.49003 0.62011 423.0
+     12 172039 46.64   11      10        10        0         1         0     0.58128 0.41872  0.62529 0.65142 581.3
+     13 183689 26.03    3       4        11        0         0         1     0.96145 0.03855  0.31855 0.57897 961.5
+     14 389515 38.22    4       8        27        0         0         1     0.97414 0.02586  0.01570 0.50393 974.1
+     15 195340  5.42    6       2        12        0         1         0     0.60352 0.39648  0.31011 0.57691 603.5
+     16 401165 17.62    8       9        28        0         0         1     0.71492 0.28508  0.54508 0.63299 714.9
+     17 206990 29.81   10       8        13        1         0         0     0.58823 0.41177  0.43113 0.60614 588.2
+     18 412816 42.01   12      17        28        0         0         0     0.13353 0.86647  0.74669 0.67846 133.5
+     19 424466 21.40    3       4        29        0         0         0     0.86462 0.13538 -0.20715 0.44840 864.6
+     20 230291 33.60    5       7        15        0         0         1     0.95259 0.04741  0.39971 0.59862 952.6
+     21 436117 45.79    7      13        30        0         1         0     0.73982 0.26018 -0.09894 0.47529 739.8
+     22 241942 12.99    9       5        16        1         0         0     0.57122 0.42878  0.34277 0.58486 571.2
+     23 253592 37.38   12      11        17        0         0         1     0.69741 0.30259  1.01678 0.73435 697.4
+     24  71068 28.97    6       4         3        0         0         0     0.82232 0.17768  0.58581 0.64240 822.3
+     25 276893 41.17    8      10        18        0         1         0     0.70627 0.29373  0.23047 0.55736 706.3
+     26  82718  8.36    9       0         4        0         0         0     0.55502 0.44498  0.89407 0.70973 555.0
+     27 288544 20.56   11       8        19        0         0         0     0.23681 0.76319  0.82123 0.69450 236.8
+     28  94369 32.76    1       4         5        0         0         0     0.96270 0.03730  0.07719 0.51929 962.7
+     29 300194 44.95    3       8        20        0         0         0     0.94162 0.05838 -0.10476 0.47383 941.6
+     30 106019 12.15    5       1         5        0         0         1     0.89343 0.10657  0.67705 0.66308 893.4
+     31 117670 36.54    8       6         6        0         1         0     0.76604 0.23396  0.44796 0.61015 766.0
+     32 335146 28.13    2       5        23        0         0         0     0.93766 0.06234 -0.19311 0.45187 937.7
+     33 140971 40.33    3       6         8        0         0         0     0.93272 0.06728  0.16725 0.54171 932.7
+     34 346796  7.52    5       3        24        0         0         0     0.71884 0.28116  0.16975 0.54234 718.8
+     35 152621 19.72    7       3         9        0         0         0     0.69865 0.30135  0.58751 0.64279 698.6
+     36 358447 31.92    9      11        24        0         0         0     0.36578 0.63422  0.51467 0.62590 365.8
+     37 164272 44.11   11       9        10        0         0         1     0.85161 0.14839  0.98512 0.72812 851.6
+     38 370097 11.31   12      10        25        1         0         0     0.12479 0.87521  0.54373 0.63268 124.8
+     39 175922 23.50    2       3        11        0         0         1     0.97933 0.02067  0.22238 0.55537 979.3
+     40 381748 35.70    4       8        26        0         1         0     0.89419 0.10581 -0.30366 0.42466 894.2
+     41 187573 47.90    6       9        12        0         0         0     0.89718 0.10282  0.33310 0.58251 897.2
+     42 393398 15.09    8       8        27        0         0         1     0.66345 0.33655  0.56980 0.63872 663.5
+     43 199223 27.29    9       6        12        0         0         1     0.78390 0.21610  0.84826 0.70020 783.9
+     44 210874  6.68    1       0        13        0         1         0     0.89365 0.10635 -0.20107 0.44990 893.6
+     45 416699 18.88    3       4        29        0         0         0     0.88283 0.11717 -0.19141 0.45229 882.8
+     46 222524 31.07    5       6        14        0         0         0     0.81153 0.18847  0.28104 0.56980 811.5
+     47 428350 43.27    6      11        30        0         0         1     0.94990 0.05010  0.14880 0.53713 949.9
+     48 234175 10.47    8       3        15        0         0         1     0.77183 0.22817  0.75991 0.68133 771.8
+     49  51650 47.06    2       7         1        0         0         0     0.94533 0.05467  0.21748 0.55416 945.3
+     50 269126 38.64    7       9        18        0         0         1     0.92713 0.07287  0.50560 0.62377 927.1
+

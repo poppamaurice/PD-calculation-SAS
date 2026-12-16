@@ -1,0 +1,213 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock stand-in for Gift.xls (the PROC IMPORT source is a local Excel file that is not in the repo).
+5             100 deterministic rows with the same column names the script reads. */
+6          data work.import;
+7          	length DemCluster $2 StatusCat96NK $1 DemGender $1 DemHomeOwner $1;
+8          	do i=1 to 100;
+9          		u1=mod(i*37+11,101)/101;
+10         		u2=mod(i*53+7,103)/103;
+11         		u3=mod(i*29+5,107)/107;
+12         		u4=mod(i*41+3,109)/109;
+13         		u5=mod(i*17+19,113)/113;
+14         		DemAge=18+floor(u1*65);
+15         		if mod(i,9)=0 then DemAge=.;
+16         		DemCluster=put(1+mod(i*7,53),z2.);
+17         		DemGender=substr('FMU',1+mod(i,3),1);
+18         		DemHomeOwner=substr('HU',1+mod(i,2),1);
+19         		StatusCat96NK=substr('ASLNEF',1+mod(i*5,6),1);
+20         		DemMedHomeValue=round(40000+u2*400000);
+21         		DemMedIncome=round(20000+u3*80000);
+22         		DemPctVeterans=round(u4*40);
+23         		GiftCnt36=1+floor(u5*12);
+24         		GiftCntAll=GiftCnt36+floor(u1*10);
+25         		GiftCntCard36=floor(GiftCnt36*u2);
+26         		GiftCntCardAll=GiftCntCard36+floor(u3*8);
+27         		GiftAvg36=round(5+u3*45,0.01);
+28         		GiftAvgAll=round(GiftAvg36*(0.7+u4*0.6),0.01);
+29         		GiftAvgCard36=round(GiftAvg36*(0.5+u1),0.01);
+30         		if mod(i,11)=0 then GiftAvgCard36=.;
+31         		GiftAvgLast=round(GiftAvg36*(0.5+u2),0.01);
+32         		GiftTimeFirst=12+floor(u4*120);
+33         		GiftTimeLast=1+floor(u2*30);
+34         		PromCnt12=floor(u3*12);
+35         		PromCnt36=PromCnt12+floor(u4*20);
+36         		PromCntAll=PromCnt36+floor(u5*30);
+37         		PromCntCard12=floor(PromCnt12*u1);
+38         		PromCntCard36=floor(PromCnt36*u2);
+39         		PromCntCardAll=floor(PromCntAll*u3);
+40         		StatusCatStarAll=(mod(i,4)=0);
+41         		p=0.15+0.05*GiftCnt36-0.008*GiftTimeLast;
+42         		TargetB=(u1*0.5+mod(i*61+23,127)/127*0.5 < p);
+43         		if TargetB=1 then TargetD=round(5+u3*30,0.01); else TargetD=.;
+44         		output;
+45         	end;
+46         	drop i u1-u5 p;
+47         run;
+
+NOTE: The data set WORK.IMPORT has 100 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         libname shan '.';
+NOTE: Libref SHAN was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_b94b979b7d2d495cbffe55f518139432
+50
+51         data shan.gift;
+52         	set work.import;
+53         run;
+
+NOTE: There were 100 observations read from the data set WORK.IMPORT.
+NOTE: The data set SHAN.GIFT has 100 observations and 27 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+54         data shan.gift1;
+55         set shan.gift;
+56         	if DemAge=. then
+57         		do;
+58         			DemAge=0;
+59         			flagDemAge=1;
+60         		end;
+61         	else flagDemage=0;
+62
+63         	if GiftAvgCard36=. then
+64         		do;
+65         		GiftAvgCard36=0;
+66         		flagGiftAvgCard36=1;
+67         		end;
+68         	else flagGiftAvgCard36=0;
+69         run;
+
+NOTE: There were 100 observations read from the data set SHAN.GIFT.
+NOTE: The data set SHAN.GIFT1 has 100 observations and 29 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+70         /*Creating an Indicator variable for demcluster varaible*/
+71         /*First take chisq*/
+72
+73         proc freq data=shan.gift1;
+74         tables Demcluster*targetB/chisq;
+75         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+76
+77         /* We know that only row separation matters*/
+78         /*However, we also know that column % matters so that majority of the poulation is not concentrated in any one bucket */
+79
+80         proc freq data=shan.gift1;
+81         tables Demcluster*targetB/nocol nofreq nocum
+82         nopercent chisq;
+83         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85
+86         /* Let’s take this output to excel and check it */
+87
+88
+89         data shan.gift1;
+90         set shan.gift1;
+91         ind_demclus_1=0;
+92         ind_demclus_2=0;
+93         ind_demclus_3=0;
+94         ind_demclus_4=0;
+95         	If DemCluster  in  ( '32') then ind_demclus_1  = 1 ;
+96         	If DemCluster  in  ( '10') then ind_demclus_1  = 1 ;
+97         	If DemCluster  in  ( '47') then ind_demclus_1  = 1 ;
+98         	If DemCluster  in  ( '44') then ind_demclus_1  = 1 ;
+99         	If DemCluster  in  ( '52') then ind_demclus_1  = 1 ;
+100        	If DemCluster  in  ( '06') then ind_demclus_1  = 1 ;
+101        	If DemCluster  in  ( '30') then ind_demclus_1  = 1 ;
+102        	else If DemCluster  in  ( '41') then ind_demclus_2  = 1 ;
+103        	else If DemCluster  in  ( '37') then ind_demclus_2  = 1 ;
+104        	else If DemCluster  in  ( '08') then ind_demclus_2  = 1 ;
+105        	else If DemCluster  in  ( '21') then ind_demclus_2  = 1 ;
+106        	else If DemCluster  in  ( '43') then ind_demclus_2  = 1 ;
+107        	else If DemCluster  in  ( '49') then ind_demclus_2  = 1 ;
+108        	else If DemCluster  in  ( '51') then ind_demclus_2  = 1 ;
+109        	else If DemCluster  in  ( '45') then ind_demclus_2  = 1 ;
+110        	else If DemCluster  in  ( '36') then ind_demclus_2  = 1 ;
+111        	else If DemCluster  in  ( '25') then ind_demclus_3  = 1 ;
+112        	else If DemCluster  in  ( '15') then ind_demclus_3  = 1 ;
+113        	else If DemCluster  in  ( '17') then ind_demclus_3  = 1 ;
+114        	else If DemCluster  in  ( '09') then ind_demclus_3  = 1 ;
+115        	else If DemCluster  in  ( '05') then ind_demclus_3  = 1 ;
+116        	else If DemCluster  in  ( '12') then ind_demclus_3  = 1 ;
+117        	else If DemCluster  in  ( '31') then ind_demclus_3  = 1 ;
+118        	else If DemCluster  in  ( '19') then ind_demclus_3  = 1 ;
+119        	else If DemCluster  in  ( '33') then ind_demclus_3  = 1 ;
+120        	else If DemCluster  in  ( '48') then ind_demclus_3  = 1 ;
+121        	else If DemCluster  in  ( '50') then ind_demclus_3  = 1 ;
+122        	else If DemCluster  in  ( '27') then ind_demclus_3  = 1 ;
+123        	else If DemCluster  in  ( '26') then ind_demclus_3  = 1 ;
+124        	else If DemCluster  in  ( '14') then ind_demclus_3  = 1 ;
+125        	else If DemCluster  in  ( '39') then ind_demclus_3  = 1 ;
+126        	else If DemCluster  in  ( '34') then ind_demclus_3  = 1 ;
+127        	else If DemCluster  in  ( '16') then ind_demclus_3  = 1 ;
+128        	else If DemCluster  in  ( '02') then ind_demclus_3  = 1 ;
+129        	else If DemCluster  in  ( '22') then ind_demclus_4  = 1 ;
+130        	else If DemCluster  in  ( '42') then ind_demclus_4  = 1 ;
+131        	else If DemCluster  in  ( '18') then ind_demclus_4  = 1 ;
+132        	else If DemCluster  in  ( '35') then ind_demclus_4  = 1 ;
+133        	else If DemCluster  in  ( '46') then ind_demclus_4  = 1 ;
+134        	else If DemCluster  in  ( '11') then ind_demclus_4  = 1 ;
+135        	else If DemCluster  in  ( '24') then ind_demclus_4  = 1 ;
+136        	else If DemCluster  in  ( '23') then ind_demclus_4  = 1 ;
+137        	else If DemCluster  in  ( '20') then ind_demclus_4  = 1 ;
+138        	else If DemCluster  in  ( '40') then ind_demclus_4  = 1 ;
+139        	else If DemCluster  in  ( '29') then ind_demclus_4  = 1 ;
+140        	else If DemCluster  in  ( '38') then ind_demclus_4  = 1 ;
+141        	else If DemCluster  in  ( '13') then ind_demclus_4  = 1 ;
+142        	else If DemCluster  in  ( '01') then ind_demclus_4  = 1 ;
+143        	else If DemCluster  in  ( '03') then ind_demclus_4  = 1 ;
+144        	else If DemCluster  in  ( '53') then ind_demclus_4  = 1 ;
+145        	else If DemCluster  in  ( '28') then ind_demclus_4  = 1 ;
+146        	else If DemCluster  in  ( '07') then ind_demclus_4  = 1 ;
+147        run;
+
+NOTE: There were 100 observations read from the data set SHAN.GIFT1.
+NOTE: The data set SHAN.GIFT1 has 100 observations and 33 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+148
+149
+150        /*demgender variable signifcance*/
+151        proc freq data=shan.gift1;
+152        tables demgender*targetb/ chisq;
+153        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+154
+155        /*categorical variable conversion to indicator NOT REQUIRED*/
+156        proc freq data=shan.gift1;
+157        tables demhomeowner*targetb/ chisq;
+158        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T12:26:53.636670Z",
+  "_captured_run_id": "r_adc441d1b5884e76b3f519cdb2027a21",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.IMPORT has 100 observations and 27 variables.",
+    "NOTE: There were 100 observations read from the data set WORK.IMPORT.",
+    "NOTE: The data set SHAN.GIFT has 100 observations and 27 variables.",
+    "NOTE: There were 9 observations read from the data set SHAN.GIFT."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": []
+  }
+}

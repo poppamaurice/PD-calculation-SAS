@@ -1,0 +1,341 @@
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.IMPORT            Observations          100
+                         Member Type          DATA                   Variables             27
+                         Engine               PARQUET                Indexes               0
+                         Created              12/16/2026 12:26:21    Observation Length    192
+                         Last Modified        12/16/2026 12:26:21    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    85
+Filename            /tmp/work/r_adc441d1b5884e76b3f519cdb2027a21/work/24b0a9b4-7ad6-4e98-b429-78f1a6a7d7f9/import.parque
+                    t
+Release Created     1.5.143
+Host Created        LINUX
+Inode Number        3704739
+Access Permission   rw-r--r--
+File Size (bytes)   22877
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                          #    Variable            Type    Len
+
+                                          5    DemAge              Num       8
+                                          1    DemCluster          Char      2
+                                          3    DemGender           Char      1
+                                          4    DemHomeOwner        Char      1
+                                          6    DemMedHomeValue     Num       8
+                                          7    DemMedIncome        Num       8
+                                          8    DemPctVeterans      Num       8
+                                         13    GiftAvg36           Num       8
+                                         14    GiftAvgAll          Num       8
+                                         15    GiftAvgCard36       Num       8
+                                         16    GiftAvgLast         Num       8
+                                          9    GiftCnt36           Num       8
+                                         10    GiftCntAll          Num       8
+                                         11    GiftCntCard36       Num       8
+                                         12    GiftCntCardAll      Num       8
+                                         17    GiftTimeFirst       Num       8
+                                         18    GiftTimeLast        Num       8
+                                         19    PromCnt12           Num       8
+                                         20    PromCnt36           Num       8
+                                         21    PromCntAll          Num       8
+                                         22    PromCntCard12       Num       8
+                                         23    PromCntCard36       Num       8
+                                         24    PromCntCardAll      Num       8
+                                          2    StatusCat96NK       Char      1
+                                         25    StatusCatStarAll    Num       8
+                                         26    TargetB             Num       8
+                                         27    TargetD             Num       8
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        SHAN.GIFT              Observations          100
+                         Member Type          DATA                   Variables             27
+                         Engine               PARQUET                Indexes               0
+                         Created              12/16/2026 12:26:21    Observation Length    192
+                         Last Modified        12/16/2026 12:26:21    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                          Data Set Page Size  16384
+                                          Max Obs per Page    85
+                                          Filename            ././gift.parquet
+                                          Release Created     1.5.143
+                                          Host Created        LINUX
+                                          Inode Number        3704745
+                                          Access Permission   rw-r--r--
+                                          File Size (bytes)   22877
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                          #    Variable            Type    Len
+
+                                          5    DemAge              Num       8
+                                          1    DemCluster          Char      2
+                                          3    DemGender           Char      1
+                                          4    DemHomeOwner        Char      1
+                                          6    DemMedHomeValue     Num       8
+                                          7    DemMedIncome        Num       8
+                                          8    DemPctVeterans      Num       8
+                                         13    GiftAvg36           Num       8
+                                         14    GiftAvgAll          Num       8
+                                         15    GiftAvgCard36       Num       8
+                                         16    GiftAvgLast         Num       8
+                                          9    GiftCnt36           Num       8
+                                         10    GiftCntAll          Num       8
+                                         11    GiftCntCard36       Num       8
+                                         12    GiftCntCardAll      Num       8
+                                         17    GiftTimeFirst       Num       8
+                                         18    GiftTimeLast        Num       8
+                                         19    PromCnt12           Num       8
+                                         20    PromCnt36           Num       8
+                                         21    PromCntAll          Num       8
+                                         22    PromCntCard12       Num       8
+                                         23    PromCntCard36       Num       8
+                                         24    PromCntCardAll      Num       8
+                                          2    StatusCat96NK       Char      1
+                                         25    StatusCatStarAll    Num       8
+                                         26    TargetB             Num       8
+                                         27    TargetD             Num       8
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     3
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : TargetD
+
+                                 N
+                    TargetB    Obs      N            Mean         Std Dev         Minimum         Maximum
+               ------------------------------------------------------------------------------------------
+                          0     74      0               .               .               .               .
+
+                          1     26     26      18.6300000       9.1581168       5.8400000      34.7200000
+               ------------------------------------------------------------------------------------------
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     4
+
+                                                  The MEANS Procedure
+
+                                           Variable            N Miss      N
+                                           ---------------------------------
+                                           DemAge                  11     89
+                                           DemMedHomeValue          0    100
+                                           DemMedIncome             0    100
+                                           DemPctVeterans           0    100
+                                           GiftCnt36                0    100
+                                           GiftCntAll               0    100
+                                           GiftCntCard36            0    100
+                                           GiftCntCardAll           0    100
+                                           GiftAvg36                0    100
+                                           GiftAvgAll               0    100
+                                           GiftAvgCard36            9     91
+                                           GiftAvgLast              0    100
+                                           GiftTimeFirst            0    100
+                                           GiftTimeLast             0    100
+                                           PromCnt12                0    100
+                                           PromCnt36                0    100
+                                           PromCntAll               0    100
+                                           PromCntCard12            0    100
+                                           PromCntCard36            0    100
+                                           PromCntCardAll           0    100
+                                           StatusCatStarAll         0    100
+                                           TargetB                  0    100
+                                           TargetD                 74     26
+                                           ---------------------------------
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     5
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        SHAN.GIFT1             Observations          100
+                         Member Type          DATA                   Variables             29
+                         Engine               PARQUET                Indexes               0
+                         Created              12/16/2026 12:26:21    Observation Length    208
+                         Last Modified        12/16/2026 12:26:21    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                         Data Set Page Size  24576
+                                         Max Obs per Page    117
+                                         Filename            ././gift1.parquet
+                                         Release Created     1.5.143
+                                         Host Created        LINUX
+                                         Inode Number        3704750
+                                         Access Permission   rw-r--r--
+                                         File Size (bytes)   24146
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                          #    Variable             Type    Len
+
+                                          5    DemAge               Num       8
+                                          1    DemCluster           Char      2
+                                          3    DemGender            Char      1
+                                          4    DemHomeOwner         Char      1
+                                          6    DemMedHomeValue      Num       8
+                                          7    DemMedIncome         Num       8
+                                          8    DemPctVeterans       Num       8
+                                         28    flagDemAge           Num       8
+                                         29    flagGiftAvgCard36    Num       8
+                                         13    GiftAvg36            Num       8
+                                         14    GiftAvgAll           Num       8
+                                         15    GiftAvgCard36        Num       8
+                                         16    GiftAvgLast          Num       8
+                                          9    GiftCnt36            Num       8
+                                         10    GiftCntAll           Num       8
+                                         11    GiftCntCard36        Num       8
+                                         12    GiftCntCardAll       Num       8
+                                         17    GiftTimeFirst        Num       8
+                                         18    GiftTimeLast         Num       8
+                                         19    PromCnt12            Num       8
+                                         20    PromCnt36            Num       8
+                                         21    PromCntAll           Num       8
+                                         22    PromCntCard12        Num       8
+                                         23    PromCntCard36        Num       8
+                                         24    PromCntCardAll       Num       8
+                                          2    StatusCat96NK        Char      1
+                                         25    StatusCatStarAll     Num       8
+                                         26    TargetB              Num       8
+                                         27    TargetD              Num       8
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     6
+
+                                                   The FREQ Procedure
+
+                                           Table of StatusCat96NK by TargetB
+
+                                          StatusCat96NK     TargetB
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                          A        |     11 |      5 |     16
+                                                   |  11.00 |   5.00 |  16.00
+                                                   |  68.75 |  31.25 |
+                                                   |  14.86 |  19.23 |
+                                          ---------+--------+--------+
+                                          E        |     12 |      5 |     17
+                                                   |  12.00 |   5.00 |  17.00
+                                                   |  70.59 |  29.41 |
+                                                   |  16.22 |  19.23 |
+                                          ---------+--------+--------+
+                                          F        |     13 |      4 |     17
+                                                   |  13.00 |   4.00 |  17.00
+                                                   |  76.47 |  23.53 |
+                                                   |  17.57 |  15.38 |
+                                          ---------+--------+--------+
+                                          L        |     13 |      4 |     17
+                                                   |  13.00 |   4.00 |  17.00
+                                                   |  76.47 |  23.53 |
+                                                   |  17.57 |  15.38 |
+                                          ---------+--------+--------+
+                                          N        |     14 |      3 |     17
+                                                   |  14.00 |   3.00 |  17.00
+                                                   |  82.35 |  17.65 |
+                                                   |  18.92 |  11.54 |
+                                          ---------+--------+--------+
+                                          S        |     11 |      5 |     16
+                                                   |  11.00 |   5.00 |  16.00
+                                                   |  68.75 |  31.25 |
+                                                   |  14.86 |  19.23 |
+                                          ---------+--------+--------+
+                                          Total          74       26      100
+                                                      74.00    26.00   100.00
+
+                                    Statistics for Table of StatusCat96NK by TargetB
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     5      1.2856    0.9364
+                                 Likelihood Ratio Chi-Square    5      1.3203    0.9328
+                                 Mantel-Haenszel Chi-Square     1      0.1625    0.6869
+                                 Phi Coefficient                       0.1134
+                                 Contingency Coefficient               0.1127
+                                 Cramer's V                            0.1134
+
+            WARNING: 50% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                   Sample Size = 100
+
+                                                   The Jenner System            12:26 Wednesday, December 16, 2026     7
+
+                                                   The FREQ Procedure
+
+                                     Table of ind_stcat96nk_E_or_S by StatusCat96NK
+
+                        ind_stcat96nk_E_or_S     StatusCat96NK
+
+                        Frequency|A       |E       |F       |L       |N       |S       |  Total
+                        ---------+--------+--------+--------+--------+--------+--------+
+                               0 |     16 |      0 |     17 |     17 |     17 |      0 |     67
+                        ---------+--------+--------+--------+--------+--------+--------+
+                               1 |      0 |     17 |      0 |      0 |      0 |     16 |     33
+                        ---------+--------+--------+--------+--------+--------+--------+
+                        Total          16       17       17       17       17       16      100
+
+                             Statistics for Table of ind_stcat96nk_E_or_S by StatusCat96NK
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     5    100.0000    <.0001
+                                 Likelihood Ratio Chi-Square    5    126.8357    <.0001
+                                 Mantel-Haenszel Chi-Square     1      3.3032    0.0691
+                                 Phi Coefficient                       1.0000
+                                 Contingency Coefficient               0.7071
+                                 Cramer's V                            1.0000
+
+                                                   Sample Size = 100
+
+
+                                     Table of ind_stcat96nk_A_L_N by StatusCat96NK
+
+                        ind_stcat96nk_A_L_N     StatusCat96NK
+
+                        Frequency|A       |E       |F       |L       |N       |S       |  Total
+                        ---------+--------+--------+--------+--------+--------+--------+
+                               0 |      0 |     17 |     17 |      0 |      0 |     16 |     50
+                        ---------+--------+--------+--------+--------+--------+--------+
+                               1 |     16 |      0 |      0 |     17 |     17 |      0 |     50
+                        ---------+--------+--------+--------+--------+--------+--------+
+                        Total          16       17       17       17       17       16      100
+
+                              Statistics for Table of ind_stcat96nk_A_L_N by StatusCat96NK
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     5    100.0000    <.0001
+                                 Likelihood Ratio Chi-Square    5    138.6294    <.0001
+                                 Mantel-Haenszel Chi-Square     1      0.5002    0.4794
+                                 Phi Coefficient                       1.0000
+                                 Contingency Coefficient               0.7071
+                                 Cramer's V                            1.0000
+
+                                                   Sample Size = 100
+
