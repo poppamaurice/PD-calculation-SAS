@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_missing_values_and_status_freq",
+  "source_file": "creditrisk_ownpractice.sas",
+  "source_blob_sha": "776685ec55a31b89a4a02925002f9de122878ae6",
+  "source_commit": "821938dd2c4c253fa012b8832d60eda63cf4e280",
+  "notes": "Lines 9-100 of creditrisk_ownpractice.sas unchanged (PROC MEANS by TargetB, missing-value flags, StatusCat96NK chi-square and indicators); PROC IMPORT of Gift.xls replaced by a 100-row mock data step, libname shan pointed at the working directory."
+}

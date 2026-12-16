@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_demcluster_indicators",
+  "source_file": "creditrisk_ownpractice.sas",
+  "source_blob_sha": "776685ec55a31b89a4a02925002f9de122878ae6",
+  "source_commit": "821938dd2c4c253fa012b8832d60eda63cf4e280",
+  "notes": "Missing-value treatment plus the DemCluster indicator block and PROC FREQ chi-square tables, unchanged; Gift.xls replaced by a 100-row mock data step, libname shan pointed at the working directory."
+}
